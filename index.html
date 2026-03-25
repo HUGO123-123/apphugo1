@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Mecánica de Suelos</title>
+
+    <!-- Google Fonts: Poppins for headings, Roboto for content -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- KaTeX CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark-theme">
+    <header class="app-header">
+        <div class="header-container">
+            <h1>Análisis Volumétrico y Gravimétrico</h1>
+            <p>Precisión técnica en un entorno visual estructurado y profesional</p>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <div class="vertical-layout">
+
+            <!-- Panel Posterior de Configuración -->
+            <section class="card config-card">
+                <div class="card-header">
+                    <h2>Configuración Inicial</h2>
+                </div>
+                <div class="card-content config-grid">
+                    <!-- Sistema de Unidades Fijo -->
+                    <div class="form-group" style="display: none;">
+                        <input type="hidden" id="unit-selector" value="g/cm³">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="soil-type">Tipo de Suelo:</label>
+                        <select id="soil-type" class="form-control select-modern">
+                            <option value="partially_saturated">Parcialmente Saturado</option>
+                            <option value="saturated">Saturado</option>
+                            <option value="dry">Seco</option>
+                            <option value="extra_layer">Parcialmente Saturado con Capa Extra</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card-content config-grid">
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label for="normalized-mode">Método de Cálculo:</label>
+                        <select id="normalized-mode" class="form-control select-modern">
+                            <option value="normal" selected>Cálculo Normal (Vs no es 1)</option>
+                            <option value="normalized">Método con volumen de sólidos igual a 1</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel de Datos de Entrada Agrupados -->
+            <section class="card inputs-card">
+                <div class="card-header">
+                    <h2>Parámetros de Entrada</h2>
+                </div>
+                <div class="card-content inputs-accordion">
+                    <!-- Categoría: Peso -->
+                    <div class="input-category">
+                        <h3 class="category-title">Datos de Peso</h3>
+                        <div class="input-grid" id="weight-inputs"></div>
+                    </div>
+                    <!-- Categoría: Volumen -->
+                    <div class="input-category">
+                        <h3 class="category-title">Datos de Volumen</h3>
+                        <div class="input-grid" id="volume-inputs"></div>
+                    </div>
+                    <!-- Categoría: Propiedades -->
+                    <div class="input-category">
+                        <h3 class="category-title">Propiedades del Suelo</h3>
+                        <div class="input-grid" id="properties-inputs"></div>
+                    </div>
+                </div>
+                <div class="actions center-actions">
+                    <button id="btn-calculate" class="btn btn-primary btn-large">Calcular Resultados</button>
+                    <button id="btn-reset" class="btn btn-secondary btn-large">Limpiar Datos</button>
+                </div>
+            </section>
+
+            <!-- Panel de Diagrama de Fases (El único gráfico conservado) -->
+            <section class="card phase-diagram-card">
+                <div class="card-header">
+                    <h2>Diagrama de Fases</h2>
+                </div>
+                <div class="card-content" id="phase-diagram-container">
+                    <div id="phase-diagram" class="modern-svg-container"></div>
+                </div>
+            </section>
+
+            <!-- Panel de Resultados y Procedimiento -->
+            <section class="card procedure-card">
+                <div class="card-header">
+                    <h2>Resultados</h2>
+                </div>
+                <div class="card-content procedure-container" id="procedure-content">
+                    <div class="empty-state">
+                        <div class="icon-placeholder">📊</div>
+                        <p>Ingrese los datos y presione "Calcular Resultados" para ver los resultados finales.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal de alertas físicas -->
+    <div id="alert-modal" class="modal hidden">
+        <div class="modal-content warning-modal">
+            <span class="close-btn">&times;</span>
+            <h3 class="modal-title">Advertencia de Consistencia Física</h3>
+            <p id="alert-message"></p>
+        </div>
+    </div>
+
+    <!-- Librerías Externas -->
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
+    <!-- Scripts de la Aplicación -->
+    <script src="engine.js?v=5"></script>
+    <script src="visuals.js?v=5"></script>
+    <script src="app.js?v=5"></script>
+</body>
+
+</html>
